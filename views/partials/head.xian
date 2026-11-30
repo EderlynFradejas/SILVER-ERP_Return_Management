@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Metallic Silver theme: pinalitan ang "emerald" ng silver para sumunod ang lahat ng pahina
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emerald: {
+              50:  '#f8f9fa',
+              100: '#eceff1',
+              200: '#dde1e5',
+              300: '#c9ced3',
+              400: '#aeb4bb',
+              500: '#8d949c',
+              600: '#6b727b',
+              700: '#565c64',
+              800: '#41464d',
+              900: '#2c3036'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <title>{{ title }} </title>
+</head>

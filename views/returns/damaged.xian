@@ -1,0 +1,34 @@
+{{> head}}
+<body class="bg-slate-100 min-h-screen text-slate-800">
+<div class="min-h-screen flex">
+{{> sidebar}}
+<main class="flex-1 p-5 md:p-9 max-w-7xl w-full">
+  <div class="flex flex-wrap justify-between items-center gap-4 mb-6">
+    <div>
+      <h1 class="text-3xl font-bold">Damaged Goods Register</h1>
+      <p class="text-slate-500 mt-1">All returned items that are damaged, defective, or expired (rejected returns are excluded).</p>
+    </div>
+    <a href="/returns/new?type=DAMAGED_GOODS" class="bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg px-5 py-3 font-semibold">+ Register Damaged Goods</a>
+  </div>
+  {{> flash}}
+  <section class="grid sm:grid-cols-4 gap-4 mb-6">
+    <div class="bg-white rounded-xl p-5 shadow-sm"><p class="text-sm text-slate-500">Total Units</p><p class="text-3xl font-bold mt-2">{{totals.units}}</p></div>
+    <div class="bg-white rounded-xl p-5 shadow-sm"><p class="text-sm text-slate-500">Quarantined Units</p><p class="text-3xl font-bold text-amber-600 mt-2">{{totals.quarantined}}</p></div>
+    <div class="bg-white rounded-xl p-5 shadow-sm"><p class="text-sm text-slate-500">For Disposal</p><p class="text-3xl font-bold text-rose-600 mt-2">{{totals.disposed}}</p></div>
+    <div class="bg-white rounded-xl p-5 shadow-sm"><p class="text-sm text-slate-500">Recorded Value</p><p class="text-3xl font-bold mt-2">{{money totals.value}}</p></div>
+  </section>
+  <div class="bg-white rounded-xl shadow-sm overflow-x-auto">
+    <table class="w-full text-sm text-left">
+      <thead class="bg-slate-50 text-slate-500"><tr><th class="p-4">Product</th><th class="p-4">SKU</th><th class="p-4">Qty</th><th class="p-4">Condition</th><th class="p-4">Stock Action</th><th class="p-4">Value</th><th class="p-4">Transaction</th><th class="p-4">Status</th></tr></thead>
+      <tbody>
+      {{#each items}}
+        <tr class="border-t"><td class="p-4 font-semibold">{{productName}}</td><td class="p-4">{{#if sku}}{{sku}}{{else}}&mdash;{{/if}}</td><td class="p-4">{{quantity}}</td><td class="p-4">{{condition}}</td><td class="p-4">{{stockAction}}</td><td class="p-4">{{money lineTotal}}</td><td class="p-4"><a class="text-emerald-700" href="/returns/{{transaction.id}}">{{transaction.transactionCode}}</a></td><td class="p-4"><span class="rounded-full px-3 py-1 text-xs font-semibold {{badge transaction.status}}">{{transaction.status}}</span></td></tr>
+      {{else}}
+        <tr><td colspan="8" class="p-8 text-center text-slate-500">No damaged goods recorded.</td></tr>
+      {{/each}}
+      </tbody>
+    </table>
+  </div>
+</main>
+</div>
+{{> footer}}

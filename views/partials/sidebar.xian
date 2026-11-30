@@ -1,0 +1,17 @@
+<aside class="w-64 bg-gradient-to-b from-gray-100 via-gray-300 to-gray-400 border-r border-gray-400 text-slate-900 p-6 hidden md:flex md:flex-col shrink-0 print:hidden">
+  <div class="text-2xl font-black tracking-wide">SILVER<span class="text-slate-600">-ERP</span></div>
+  <p class="text-xs text-slate-600 mt-1">Return Management</p>
+
+  <nav class="mt-8 space-y-1 text-sm flex-1">
+    <a href="/returns" class="block rounded-lg px-4 py-3 {{#if (eq active 'dashboard')}}bg-slate-800 text-white font-semibold{{else}}hover:bg-white/60{{/if}}">Dashboard</a>
+    <a href="/returns/new" class="block rounded-lg px-4 py-3 {{#if (eq active 'new')}}bg-slate-800 text-white font-semibold{{else}}hover:bg-white/60{{/if}}">Create Return</a>
+    <a href="/returns/all" class="block rounded-lg px-4 py-3 {{#if (eq active 'all')}}bg-slate-800 text-white font-semibold{{else}}hover:bg-white/60{{/if}}">All Transactions</a>
+    <a href="/returns/reports" class="block rounded-lg px-4 py-3 {{#if (eq active 'reports')}}bg-slate-800 text-white font-semibold{{else}}hover:bg-white/60{{/if}}">Reports</a>
+  </nav>
+
+  <div class="pt-6 border-t border-gray-500 text-sm">
+    <p class="text-slate-700 font-semibold">{{sessionUser.name}}</p>
+    <a href="/dashboard" class="block mt-3 text-slate-700 hover:text-black">&larr; SILVER-ERP Home</a>
+    <a href="/logout" class="block mt-2 text-rose-700 hover:text-rose-900">Logout</a>
+  </div>
+</aside>

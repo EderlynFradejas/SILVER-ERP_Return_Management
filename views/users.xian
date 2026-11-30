@@ -1,0 +1,23 @@
+{{> head}}
+<body class="bg-slate-100 min-h-screen text-slate-800">
+<div class="min-h-screen flex">
+{{> sidebar}}
+<main class="flex-1 p-5 md:p-9 max-w-5xl">
+  <h1 class="text-3xl font-bold">User Roles</h1>
+  <p class="text-slate-500 mt-1 mb-6">Admin approves/rejects returns. Staff can create and view returns. Visitors have no access to modules.</p>
+  {{> flash}}
+  <div class="bg-white rounded-xl shadow-sm overflow-x-auto">
+    <table class="w-full text-sm text-left">
+      <thead class="bg-slate-50 text-slate-500"><tr><th class="p-4">Name</th><th class="p-4">Email</th><th class="p-4">Role</th><th class="p-4"></th></tr></thead>
+      <tbody>
+      {{#each users}}
+        <tr class="border-t"><td class="p-4 font-semibold">{{name}}<form id="role-{{id}}" method="POST" action="/admin/users/{{id}}/role"></form></td><td class="p-4">{{email}}</td>
+          <td class="p-4"><select name="role" form="role-{{id}}" class="border rounded-lg p-2"><option value="admin" {{#if (eq role "admin")}}selected{{/if}}>admin</option><option value="staff" {{#if (eq role "staff")}}selected{{/if}}>staff</option><option value="visitors" {{#if (eq role "visitors")}}selected{{/if}}>visitors</option></select></td>
+          <td class="p-4"><button form="role-{{id}}" class="bg-emerald-600 text-white rounded-lg px-4 py-2 font-semibold">Save</button></td></tr>
+      {{/each}}
+      </tbody>
+    </table>
+  </div>
+</main>
+</div>
+{{> footer}}

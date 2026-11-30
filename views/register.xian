@@ -1,0 +1,15 @@
+{{> head}}
+<body class="bg-slate-100">
+  <div class="min-h-screen flex items-center justify-center p-4">
+    <form class="w-full max-w-sm bg-white p-8 rounded-xl shadow" method="POST" action="/register">
+      <h1 class="text-2xl font-black text-center mb-6">Create Account</h1>
+      {{> flash}}
+      <input type="text" name="name" placeholder="Full name" class="mb-3 p-3 border rounded-lg w-full" required />
+      <input type="email" name="email" placeholder="Email" class="mb-3 p-3 border rounded-lg w-full" required />
+      <input type="password" name="password" placeholder="Password" class="mb-4 p-3 border rounded-lg w-full" required />
+      <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white p-3 rounded-lg w-full font-semibold">Register</button>
+      <p class="text-xs text-slate-500 mt-3 text-center">New accounts start as <b>visitor</b>. An admin assigns your role.</p>
+      <a href="/login" class="block text-emerald-700 mt-3 text-center text-sm">Already have an account? Login</a>
+    </form>
+  </div>
+{{> footer }}

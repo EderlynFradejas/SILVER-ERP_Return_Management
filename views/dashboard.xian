@@ -1,0 +1,26 @@
+{{> head}}
+<body class="min-h-screen text-slate-800">
+<main class="max-w-6xl mx-auto p-5 md:p-10">
+  <div class="flex flex-wrap justify-between items-start gap-4 mb-8">
+    <div>
+      <h1 class="text-3xl font-black">SILVER<span class="text-slate-500">-ERP</span></h1>
+      <p class="text-slate-600 mt-1">An Integrated Enterprise Resource Planning Information System for Fine Silver Everyday Grocery</p>
+    </div>
+    <div class="text-sm text-right">
+      <p class="font-semibold">{{username}}</p>
+      <a href="/logout" class="text-rose-700">Logout</a>
+    </div>
+  </div>
+
+  {{> flash}}
+
+  <div class="flex justify-center items-center min-h-[60vh]">
+    <div class="bg-white rounded-2xl shadow-lg ring-2 ring-gray-400 p-10 md:p-14 w-full max-w-2xl text-center">
+      <span class="text-sm rounded-full bg-gray-200 text-gray-700 px-4 py-1.5 font-semibold">This module</span>
+      <h2 class="text-4xl font-black mt-6">Return Management</h2>
+      <p class="text-lg text-slate-500 mt-4">Return Merchandising, Stock Return, and Damaged Goods Management</p>
+      <a href="/returns" class="mt-8 inline-block w-full bg-emerald-600 text-white rounded-xl px-6 py-4 text-lg font-bold">Open Return Management</a>
+    </div>
+  </div>
+</main>
+{{> footer}}

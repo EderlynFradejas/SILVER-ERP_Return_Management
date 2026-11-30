@@ -1,0 +1,82 @@
+{{> head}}
+<body class="bg-slate-100 min-h-screen text-slate-800">
+<div class="min-h-screen flex">
+{{> sidebar}}
+<main class="flex-1 p-5 md:p-9 max-w-5xl w-full">
+  <a href="/returns/all" class="text-emerald-700 text-sm font-semibold">&larr; All Transactions</a>
+  <div class="flex flex-wrap justify-between items-start gap-3 mt-3 mb-6">
+    <div><p class="text-slate-500 text-sm">{{typeLabel record.returnType}}</p><h1 class="text-3xl font-bold">{{record.transactionCode}}</h1><p class="text-slate-500 mt-1">Requested by {{record.requestedBy}} &middot; {{fdate record.createdAt}}</p></div>
+    <span class="rounded-full px-4 py-2 text-sm font-semibold {{badge record.status}}">{{record.status}}</span>
+  </div>
+  {{> flash}}
+
+  <section class="bg-white rounded-xl p-6 shadow-sm mb-5">
+    <h2 class="font-bold text-lg mb-4">Transaction Details</h2>
+    <div class="grid md:grid-cols-2 gap-4 text-sm">
+      <div><p class="text-slate-500">Source Reference</p><p class="font-semibold">{{#if record.sourceReference}}{{record.sourceReference}}{{else}}&mdash;{{/if}}</p></div>
+      <div><p class="text-slate-500">Source System</p><p class="font-semibold">{{record.sourceSystem}}</p></div>
+      {{#if record.customerName}}<div><p class="text-slate-500">Customer</p><p class="font-semibold">{{record.customerName}}</p></div>{{/if}}
+      {{#if record.supplierName}}<div><p class="text-slate-500">Supplier</p><p class="font-semibold">{{record.supplierName}}</p></div>{{/if}}
+      <div><p class="text-slate-500">Resolution</p><p class="font-semibold">{{#if record.resolution}}{{record.resolution}}{{else}}&mdash;{{/if}}</p></div>
+      <div><p class="text-slate-500">Approved / Rejected By</p><p class="font-semibold">{{#if record.approvedBy}}{{record.approvedBy}} ({{fdate record.approvedAt}}){{else}}&mdash;{{/if}}</p></div>
+      <div class="md:col-span-2"><p class="text-slate-500">Reason</p><p class="font-semibold">{{record.reason}}</p></div>
+      {{#if record.notes}}<div class="md:col-span-2"><p class="text-slate-500">Notes</p><p>{{record.notes}}</p></div>{{/if}}
+    </div>
+  </section>
+
+  <section class="bg-white rounded-xl p-6 shadow-sm mb-5">
+    <h2 class="font-bold text-lg mb-4">Product Items</h2>
+    <div class="overflow-x-auto"><table class="w-full text-sm">
+      <thead><tr class="text-left text-slate-500 border-b"><th class="py-3">Product</th><th>SKU</th><th>Qty</th><th>Condition</th><th>Stock Action</th><th>Unit Price</th><th class="text-right">Total</th></tr></thead>
+      <tbody>
+      {{#each record.items}}
+        <tr class="border-b"><td class="py-3 font-semibold">{{productName}}</td><td>{{#if sku}}{{sku}}{{else}}&mdash;{{/if}}</td><td>{{quantity}}</td><td>{{condition}}</td><td>{{stockAction}}</td><td>{{money unitPrice}}</td><td class="text-right">{{money lineTotal}}</td></tr>
+      {{/each}}
+      </tbody>
+    </table></div>
+    <p class="text-right font-bold text-lg mt-4">Total: {{money record.totalAmount}}</p>
+  </section>
+
+  <section class="bg-white rounded-xl p-6 shadow-sm mb-5">
+    <h2 class="font-bold text-lg mb-3">History</h2>
+    {{#each record.approvals}}
+      <div class="border-b py-3 text-sm"><span class="font-bold">{{action}}</span> by {{actedBy}}{{#if remarks}} &middot; {{remarks}}{{/if}} <span class="text-slate-400">({{fdate createdAt}})</span></div>
+    {{/each}}
+  </section>
+
+  {{#if record.events.length}}
+  <section class="bg-white rounded-xl p-6 shadow-sm mb-5">
+    <h2 class="font-bold text-lg mb-3">Sent to other subsystems</h2>
+    {{#each record.events}}
+      <div class="border-b py-3 text-sm flex justify-between"><span><b>{{targetSubsystem}}</b> &middot; {{eventType}}</span><span class="rounded-full px-3 py-1 text-xs font-semibold {{badge status}}">{{status}}</span></div>
+    {{/each}}
+  </section>
+  {{/if}}
+
+  {{#if isAdmin}}
+    {{#if (eq record.status "PENDING")}}
+    <section class="bg-white rounded-xl p-6 shadow-sm">
+      <h2 class="font-bold text-lg mb-3">Manager Decision</h2>
+      <form method="POST" action="/returns/{{record.id}}/approve" class="mb-5">
+        <label class="block text-sm font-medium">Approval Remarks<input name="remarks" class="mt-1 w-full border rounded-lg p-3" placeholder="Optional"></label>
+        <button class="mt-3 bg-emerald-600 text-white rounded-lg px-5 py-3 font-semibold">Approve Return</button>
+      </form>
+      <form method="POST" action="/returns/{{record.id}}/reject">
+        <label class="block text-sm font-medium">Rejection Reason *<input name="remarks" required class="mt-1 w-full border rounded-lg p-3" placeholder="Required"></label>
+        <button class="mt-3 bg-rose-600 text-white rounded-lg px-5 py-3 font-semibold">Reject Return</button>
+      </form>
+    </section>
+    {{/if}}
+    {{#if (eq record.status "APPROVED")}}
+    <form method="POST" action="/returns/{{record.id}}/complete" class="bg-white rounded-xl p-6 shadow-sm">
+      <p class="font-semibold">After the refund, replacement, supplier return, or stock disposition has actually been done, close this transaction.</p>
+      <input name="remarks" class="mt-3 w-full border rounded-lg p-3" placeholder="Completion remarks (optional)">
+      <button class="mt-3 bg-slate-900 text-white rounded-lg px-5 py-3 font-semibold">Mark as Completed</button>
+    </form>
+    {{/if}}
+  {{else}}
+    {{#if (eq record.status "PENDING")}}<p class="text-sm text-slate-500">Waiting for an admin to approve or reject this return.</p>{{/if}}
+  {{/if}}
+</main>
+</div>
+{{> footer}}

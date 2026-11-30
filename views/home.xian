@@ -1,0 +1,100 @@
+
+{{> head }}
+<body class="bg-gray-100 min-h-screen">
+
+  <div class="flex min-h-screen">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-slate-900 text-white p-6">
+      <h1 class="text-2xl font-bold mb-2">SILVER-ERP</h1>
+      <p class="text-xs text-gray-400 mb-8">Fine Silver Everyday Grocery</p>
+
+      <nav class="space-y-3">
+        <a href="/" class="block bg-blue-600 p-3 rounded-lg">Dashboard</a>
+        <a href="/returns" class="block p-3 hover:bg-slate-700 rounded-lg">Customer Returns</a>
+        <a href="/returns" class="block p-3 hover:bg-slate-700 rounded-lg">Stock Returns</a>
+        <a href="/returns" class="block p-3 hover:bg-slate-700 rounded-lg">Damaged Goods</a>
+        <a href="/returns" class="block p-3 hover:bg-slate-700 rounded-lg">Approvals</a>
+        <a href="/returns" class="block p-3 hover:bg-slate-700 rounded-lg">Reports</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-8">
+
+      <div class="flex justify-between items-center mb-8">
+        <div>
+          <h2 class="text-3xl font-bold text-gray-800">
+            Return Management Dashboard
+          </h2>
+          <p class="text-gray-500 mt-2">
+            Manage returned merchandise, stock returns, and damaged goods.
+          </p>
+        </div>
+
+        <a href="/logout"
+           class="bg-red-600 text-white px-5 py-2 rounded-lg">
+          Logout
+        </a>
+      </div>
+
+      <!-- Summary Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <div class="bg-white p-6 rounded-xl shadow">
+          <p class="text-gray-500">Customer Returns</p>
+          <h3 class="text-3xl font-bold text-blue-600 mt-3">0</h3>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl shadow">
+          <p class="text-gray-500">Stock Returns</p>
+          <h3 class="text-3xl font-bold text-green-600 mt-3">0</h3>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl shadow">
+          <p class="text-gray-500">Damaged Goods</p>
+          <h3 class="text-3xl font-bold text-red-600 mt-3">0</h3>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl shadow">
+          <p class="text-gray-500">Pending Approvals</p>
+          <h3 class="text-3xl font-bold text-orange-500 mt-3">0</h3>
+        </div>
+
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="mt-10 bg-white p-6 rounded-xl shadow">
+        <h3 class="text-xl font-bold mb-5">Return Management Modules</h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+
+          <a href="/returns" class="border p-5 rounded-lg hover:bg-blue-50">
+            <h4 class="font-bold text-blue-700">Customer Returns</h4>
+            <p class="text-sm text-gray-500 mt-2">
+              Record and monitor products returned by customers.
+            </p>
+          </a>
+
+          <a href="/returns" class="border p-5 rounded-lg hover:bg-green-50">
+            <h4 class="font-bold text-green-700">Stock Returns</h4>
+            <p class="text-sm text-gray-500 mt-2">
+              Manage products returned to suppliers.
+            </p>
+          </a>
+
+          <a href="/returns" class="border p-5 rounded-lg hover:bg-red-50">
+            <h4 class="font-bold text-red-700">Damaged Goods</h4>
+            <p class="text-sm text-gray-500 mt-2">
+              Monitor damaged, defective, and expired products.
+            </p>
+          </a>
+
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+{{> footer }}
+</body>

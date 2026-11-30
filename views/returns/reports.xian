@@ -1,0 +1,32 @@
+{{> head}}
+<body class="bg-slate-100 min-h-screen text-slate-800">
+<div class="min-h-screen flex">
+{{> sidebar}}
+<main class="flex-1 p-5 md:p-9 max-w-6xl w-full print:p-0">
+  <div class="hidden print:block mb-4">
+    <h1 class="text-xl font-bold">SILVER-ERP &mdash; Return Reports</h1>
+    <p class="text-sm">Fine Silver Everyday Grocery</p>
+  </div>
+
+  <div class="flex flex-wrap justify-between items-center gap-4 mb-6 print:hidden">
+    <div><h1 class="text-3xl font-bold">Return Reports</h1><p class="text-slate-500 mt-1">Most returned products.</p></div>
+    <button type="button" onclick="window.print()" class="border border-slate-300 bg-white rounded-lg px-5 py-3 font-semibold">Print</button>
+  </div>
+  <div class="print:hidden">{{> flash}}</div>
+
+  <h2 class="font-bold text-lg mb-3">Most Returned Products</h2>
+  <div class="bg-white rounded-xl shadow-sm overflow-x-auto">
+    <table class="w-full text-sm text-left">
+      <thead class="bg-slate-50 text-slate-500"><tr><th class="p-4">Product</th><th class="p-4">Units</th><th class="p-4">Value</th></tr></thead>
+      <tbody>
+      {{#each topProducts}}
+        <tr class="border-t"><td class="p-4 font-semibold">{{productName}}</td><td class="p-4">{{units}}</td><td class="p-4">{{money value}}</td></tr>
+      {{else}}
+        <tr><td colspan="3" class="p-8 text-center text-slate-500">No data yet.</td></tr>
+      {{/each}}
+      </tbody>
+    </table>
+  </div>
+</main>
+</div>
+{{> footer}}

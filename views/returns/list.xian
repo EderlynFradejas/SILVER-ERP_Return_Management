@@ -1,0 +1,71 @@
+{{> head}}
+<body class="bg-slate-100 min-h-screen text-slate-800">
+<div class="min-h-screen flex">
+{{> sidebar}}
+<main class="flex-1 p-5 md:p-9 max-w-7xl w-full print:p-0">
+  <div class="hidden print:block mb-4">
+    <h1 class="text-xl font-bold">SILVER-ERP &mdash; All Return Transactions</h1>
+    <p class="text-sm">Fine Silver Everyday Grocery</p>
+  </div>
+
+  <div class="flex flex-wrap justify-between items-center gap-4 mb-6 print:hidden">
+    <div><h1 class="text-3xl font-bold">All Return Transactions</h1><p class="text-slate-500 mt-1">Search and filter all returns.</p></div>
+    <div class="flex gap-3">
+      <button type="button" onclick="window.print()" class="border border-slate-300 bg-white rounded-lg px-5 py-3 font-semibold">Print</button>
+      <a href="/returns/new" class="bg-emerald-600 text-white rounded-lg px-5 py-3 font-semibold">+ New Transaction</a>
+    </div>
+  </div>
+  <div class="print:hidden">{{> flash}}</div>
+
+  <form method="GET" action="/returns/all" class="bg-white rounded-xl shadow-sm p-4 mb-5 grid md:grid-cols-4 gap-3 print:hidden">
+    <input name="q" value="{{q}}" placeholder="Search code, reference, customer, supplier" class="border rounded-lg p-2 md:col-span-2">
+    <select name="type" onchange="this.form.submit()" class="border rounded-lg p-2">
+      <option value="all" {{#if (eq selectedType "all")}}selected{{/if}}>All types</option>
+      <option value="customer" {{#if (eq selectedType "customer")}}selected{{/if}}>Customer Return</option>
+      <option value="supplier" {{#if (eq selectedType "supplier")}}selected{{/if}}>Supplier Return</option>
+      <option value="damaged" {{#if (eq selectedType "damaged")}}selected{{/if}}>Damaged Goods</option>
+    </select>
+    <select name="status" onchange="this.form.submit()" class="border rounded-lg p-2">
+      <option value="all" {{#if (eq selectedStatus "all")}}selected{{/if}}>All status</option>
+      <option value="PENDING" {{#if (eq selectedStatus "PENDING")}}selected{{/if}}>Pending</option>
+      <option value="APPROVED" {{#if (eq selectedStatus "APPROVED")}}selected{{/if}}>Approved</option>
+      <option value="REJECTED" {{#if (eq selectedStatus "REJECTED")}}selected{{/if}}>Rejected</option>
+      <option value="COMPLETED" {{#if (eq selectedStatus "COMPLETED")}}selected{{/if}}>Completed</option>
+    </select>
+    <button class="bg-slate-900 text-white rounded-lg px-4 py-2 font-semibold md:col-span-4 md:w-40">Filter</button>
+  </form>
+
+  <div class="bg-white rounded-xl shadow-sm overflow-x-auto">
+    <table class="w-full text-sm text-left">
+      <thead class="bg-slate-50 text-slate-500"><tr><th class="p-4">Code</th><th class="p-4">Type</th><th class="p-4">Reference</th><th class="p-4">Customer / Supplier</th><th class="p-4">Amount</th><th class="p-4">Status</th><th class="p-4">Date</th></tr></thead>
+      <tbody>
+      {{#each returns}}
+        <tr class="border-t hover:bg-slate-50">
+          <td class="p-4 font-semibold"><a href="/returns/{{id}}" class="text-emerald-700">{{transactionCode}}</a></td>
+          <td class="p-4">{{typeLabel returnType}}</td>
+          <td class="p-4">{{#if sourceReference}}{{sourceReference}}{{else}}&mdash;{{/if}}</td>
+          <td class="p-4">{{#if customerName}}{{customerName}}{{else if supplierName}}{{supplierName}}{{else}}&mdash;{{/if}}</td>
+          <td class="p-4">{{money totalAmount}}</td>
+          <td class="p-4"><span class="rounded-full px-3 py-1 text-xs font-semibold {{badge status}}">{{status}}</span></td>
+          <td class="p-4 text-slate-500">{{fdate createdAt}}</td>
+        </tr>
+      {{else}}
+        <tr><td colspan="7" class="p-8 text-center text-slate-500">No transactions found.</td></tr>
+      {{/each}}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="flex flex-wrap justify-between items-center gap-3 mt-4 text-sm print:hidden">
+    <p class="text-slate-500">Showing {{pagination.from}}&ndash;{{pagination.to}} of {{pagination.total}}</p>
+    <div class="flex items-center gap-1">
+      {{#if pagination.hasPrev}}<a href="{{pagination.base}}{{pagination.prev}}" class="border bg-white rounded-lg px-3 py-2">&laquo; Prev</a>{{else}}<span class="border bg-slate-100 text-slate-400 rounded-lg px-3 py-2">&laquo; Prev</span>{{/if}}
+      {{#each pagination.pages}}
+        {{#if active}}<span class="bg-slate-800 text-white rounded-lg px-3 py-2 font-semibold">{{n}}</span>{{else}}<a href="{{../pagination.base}}{{n}}" class="border bg-white rounded-lg px-3 py-2">{{n}}</a>{{/if}}
+      {{/each}}
+      {{#if pagination.hasNext}}<a href="{{pagination.base}}{{pagination.next}}" class="border bg-white rounded-lg px-3 py-2">Next &raquo;</a>{{else}}<span class="border bg-slate-100 text-slate-400 rounded-lg px-3 py-2">Next &raquo;</span>{{/if}}
+    </div>
+  </div>
+</main>
+</div>
+{{> footer}}

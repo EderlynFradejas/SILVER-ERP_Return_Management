@@ -1,0 +1,100 @@
+{{> head}}
+<body class="bg-slate-100 min-h-screen text-slate-800">
+<div class="min-h-screen flex">
+{{> sidebar}}
+<main class="flex-1 p-5 md:p-9 max-w-5xl w-full">
+  <h1 class="text-3xl font-bold">Create Return Transaction</h1>
+  <p class="text-slate-500 mt-1 mb-6">Record a customer return, supplier stock return, or damaged goods.</p>
+  {{> flash}}
+
+  <form method="POST" action="/returns" class="space-y-6">
+    <section class="bg-white rounded-xl shadow-sm p-6">
+      <h2 class="font-bold text-lg mb-4">Transaction Information</h2>
+      <div class="grid md:grid-cols-2 gap-4">
+        <label class="text-sm font-medium">Return Type *
+          <select name="returnType" id="returnType" required class="mt-1 w-full border rounded-lg p-3">
+            <option value="">Select type</option>
+            {{#each types}}<option value="{{value}}">{{this.label}}</option>{{/each}}
+          </select>
+        </label>
+        <label class="text-sm font-medium">Related Reference Number
+          <input name="sourceReference" placeholder="POS receipt / Purchase order / stock reference" class="mt-1 w-full border rounded-lg p-3">
+        </label>
+        <label id="customerField" class="text-sm font-medium hidden">Customer Name
+          <input name="customerName" class="mt-1 w-full border rounded-lg p-3" placeholder="Customer name">
+        </label>
+        <label id="supplierField" class="text-sm font-medium hidden">Supplier Name *
+          <input name="supplierName" id="supplierName" class="mt-1 w-full border rounded-lg p-3" placeholder="Supplier name">
+        </label>
+        <label class="text-sm font-medium md:col-span-2">Reason for Return / Damage *
+          <textarea name="reason" required rows="2" class="mt-1 w-full border rounded-lg p-3" placeholder="Explain why the product is being returned or reported damaged"></textarea>
+        </label>
+        <label class="text-sm font-medium">Proposed Resolution
+          <select name="resolution" class="mt-1 w-full border rounded-lg p-3">
+            <option value="">Select resolution</option>
+            {{#each resolutions}}<option value="{{value}}">{{this.label}}</option>{{/each}}
+          </select>
+        </label>
+        <label class="text-sm font-medium">Additional Notes
+          <textarea name="notes" rows="2" class="mt-1 w-full border rounded-lg p-3" placeholder="Optional notes"></textarea>
+        </label>
+      </div>
+    </section>
+
+    <section class="bg-white rounded-xl shadow-sm p-6">
+      <div class="flex justify-between items-center mb-4">
+        <div><h2 class="font-bold text-lg">Returned / Damaged Products</h2><p class="text-sm text-slate-500">Add one or more product lines. Product ID is generated automatically.</p></div>
+        <button type="button" id="addItem" class="border border-emerald-600 text-emerald-700 rounded-lg px-4 py-2 text-sm font-semibold">+ Add Product</button>
+      </div>
+      <div id="items" class="space-y-4">
+        <div class="item-row border rounded-lg p-4 grid md:grid-cols-6 gap-3">
+          <label class="text-xs font-semibold md:col-span-3">Product Name *<input name="productName[]" required class="mt-1 w-full border rounded p-2 text-sm" placeholder="Product name"></label>
+          <label class="text-xs font-semibold md:col-span-1">Quantity *<input name="quantity[]" type="number" min="1" step="1" required class="mt-1 w-full border rounded p-2 text-sm" value="1"></label>
+          <label class="text-xs font-semibold md:col-span-2">Unit Price (&#8369;)<input name="unitPrice[]" type="number" min="0" step="0.01" class="mt-1 w-full border rounded p-2 text-sm" value="0"></label>
+          <label class="text-xs font-semibold md:col-span-3">Condition
+            <select name="condition[]" class="mt-1 w-full border rounded p-2 text-sm">{{#each conditions}}<option value="{{value}}">{{this.label}}</option>{{/each}}</select>
+          </label>
+          <label class="text-xs font-semibold md:col-span-3">Stock Action
+            <select name="stockAction[]" class="mt-1 w-full border rounded p-2 text-sm">{{#each stockActions}}<option value="{{value}}">{{this.label}}</option>{{/each}}</select>
+          </label>
+        </div>
+      </div>
+      <p class="text-xs text-slate-500 mt-3">Only products with condition <b>Sellable</b> can be restocked.</p>
+    </section>
+
+    <div class="flex justify-end gap-3">
+      <a href="/returns" class="border rounded-lg px-5 py-3 bg-white">Cancel</a>
+      <button class="bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg px-6 py-3 font-semibold">Save as Pending</button>
+    </div>
+  </form>
+</main>
+</div>
+<script>
+  const items = document.getElementById('items');
+  const typeSelect = document.getElementById('returnType');
+
+  function updateFields() {
+    document.getElementById('customerField').classList.toggle('hidden', typeSelect.value !== 'CUSTOMER_RETURN');
+    document.getElementById('supplierField').classList.toggle('hidden', typeSelect.value !== 'SUPPLIER_RETURN');
+    document.getElementById('supplierName').required = typeSelect.value === 'SUPPLIER_RETURN';
+  }
+
+  document.getElementById('addItem').addEventListener('click', () => {
+    const row = items.querySelector('.item-row').cloneNode(true);
+    row.querySelectorAll('input').forEach((input) => {
+      input.value = input.name.startsWith('quantity') ? '1' : input.name.startsWith('unitPrice') ? '0' : '';
+    });
+    row.querySelectorAll('select').forEach((select) => { select.selectedIndex = 0; });
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.textContent = 'Remove product';
+    remove.className = 'text-rose-600 text-xs font-semibold md:col-span-6 text-right';
+    remove.onclick = () => row.remove();
+    row.appendChild(remove);
+    items.appendChild(row);
+  });
+
+  typeSelect.addEventListener('change', updateFields);
+  updateFields();
+</script>
+{{> footer}}

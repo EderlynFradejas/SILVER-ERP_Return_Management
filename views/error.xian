@@ -1,0 +1,10 @@
+{{> head}}
+<body class="bg-slate-100">
+  <div class="min-h-screen flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl shadow p-8 max-w-md text-center">
+      <h1 class="text-2xl font-bold">Something went wrong</h1>
+      <p class="text-slate-500 mt-2">{{message}}</p>
+      <a href="/dashboard" class="inline-block mt-5 bg-emerald-600 text-white rounded-lg px-5 py-2 font-semibold">Back to SILVER-ERP</a>
+    </div>
+  </div>
+{{> footer}}

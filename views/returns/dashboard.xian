@@ -1,0 +1,44 @@
+{{> head}}
+<body class="bg-slate-100 min-h-screen text-slate-800">
+<div class="min-h-screen flex">
+{{> sidebar}}
+<main class="flex-1 p-5 md:p-9 max-w-7xl w-full">
+  <div class="flex flex-wrap justify-between items-center gap-4 mb-8">
+    <div>
+      <p class="text-sm text-slate-500">SILVER-ERP</p>
+      <h1 class="text-3xl font-bold mt-1">Return Management Dashboard</h1>
+      <p class="text-slate-500 mt-1">Return merchandising, stock returns, and damaged goods.</p>
+    </div>
+    <a href="/returns/new" class="bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg px-5 py-3 font-semibold">+ New Transaction</a>
+  </div>
+  {{> flash}}
+
+  <section class="grid sm:grid-cols-2 xl:grid-cols-5 gap-4 mb-8">
+    <a href="/returns/all" class="bg-white rounded-xl p-5 shadow-sm hover:shadow-md transition"><p class="text-sm text-slate-500">All Transactions</p><p class="text-3xl font-bold mt-2">{{stats.total}}</p></a>
+    <a href="/returns/all?status=PENDING" class="bg-white rounded-xl p-5 shadow-sm hover:shadow-md transition"><p class="text-sm text-slate-500">Pending Approval</p><p class="text-3xl font-bold text-amber-600 mt-2">{{stats.pending}}</p></a>
+    <a href="/returns/all?status=APPROVED" class="bg-white rounded-xl p-5 shadow-sm hover:shadow-md transition"><p class="text-sm text-slate-500">Approved (to complete)</p><p class="text-3xl font-bold text-blue-600 mt-2">{{stats.approved}}</p></a>
+    <a href="/returns/all?type=customer" class="bg-white rounded-xl p-5 shadow-sm hover:shadow-md transition"><p class="text-sm text-slate-500">Customer Returns</p><p class="text-3xl font-bold mt-2">{{stats.customer}}</p></a>
+    <a href="/returns/all?type=supplier" class="bg-white rounded-xl p-5 shadow-sm hover:shadow-md transition"><p class="text-sm text-slate-500">Supplier Returns</p><p class="text-3xl font-bold mt-2">{{stats.supplier}}</p></a>
+  </section>
+
+  <section class="bg-white rounded-xl shadow-sm overflow-hidden">
+    <div class="p-5 border-b flex justify-between items-center">
+      <h2 class="font-bold text-lg">Recent Transactions</h2>
+      <a href="/returns/all" class="text-emerald-700 text-sm font-semibold">View all</a>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm text-left">
+        <thead class="bg-slate-50 text-slate-500"><tr><th class="p-4">Code</th><th class="p-4">Type</th><th class="p-4">Amount</th><th class="p-4">Status</th><th class="p-4">Date</th></tr></thead>
+        <tbody>
+        {{#each recent}}
+          <tr class="border-t hover:bg-slate-50"><td class="p-4 font-semibold"><a href="/returns/{{id}}" class="text-emerald-700">{{transactionCode}}</a></td><td class="p-4">{{typeLabel returnType}}</td><td class="p-4">{{money totalAmount}}</td><td class="p-4"><span class="rounded-full px-3 py-1 text-xs font-semibold {{badge status}}">{{status}}</span></td><td class="p-4 text-slate-500">{{fdate createdAt}}</td></tr>
+        {{else}}
+          <tr><td colspan="5" class="p-8 text-center text-slate-500">No return transactions yet.</td></tr>
+        {{/each}}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+</div>
+{{> footer}}
