@@ -9,7 +9,7 @@ import inquirer from "inquirer";
 const DB_DIALECT = process.env.DB_DIALECT || "mysql";
 const DB_HOST = process.env.DB_HOST || "localhost";
 const DB_PORT = Number(process.env.DB_PORT || 3306);
-const DB_NAME = process.env.DB_NAME || "Individual_Project";
+const DB_NAME = process.env.DB_NAME || "silver_erp";
 const DB_USER = process.env.DB_USER || "root";
 const DB_PASS = process.env.DB_PASS ?? "RABI";
 
